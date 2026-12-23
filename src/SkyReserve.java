@@ -1,0 +1,1 @@
+public class SkyReserve { public static void main(String[] args) { System.out.println("Welcome to SkyReserve Airways!"); System.out.println("1. Search Flights"); System.out.println("2. Book Tickets"); System.out.println("3. Manage Reservations"); } } 
