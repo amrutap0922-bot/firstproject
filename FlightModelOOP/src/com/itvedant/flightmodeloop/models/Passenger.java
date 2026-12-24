@@ -5,23 +5,30 @@ public class Passenger {
     private int age;
     private String passportNumber;
 
+    // "  amruta   SHARMA " becomes "Amruta Sharma"
+    private String formatName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return "Unknown";
+        }
+        StringBuilder result = new StringBuilder();
+        for (String word : name.trim().toLowerCase().split("\\s+")) {
+            result.append(Character.toUpperCase(word.charAt(0)))
+                  .append(word.substring(1))
+                  .append(" ");
+        }
+        return result.toString().trim();
+    }
+
     public String getName() {
         return name;
     }
 
+    public void setName(String name) {
+        this.name = formatName(name);
+    }
+
     public int getAge() {
         return age;
-    }
-
-    public String getPassportNumber() {
-        if (passportNumber == null) {
-            return "Not set";
-        }
-        return "XXXX" + passportNumber.substring(4);
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public void setAge(int age) {
@@ -33,10 +40,18 @@ public class Passenger {
     }
 
     public void setPassportNumber(String passportNumber) {
-        if (passportNumber != null && passportNumber.matches("[A-Z][0-9]{7}")) {
-            this.passportNumber = passportNumber;
+        if (passportNumber != null
+                && passportNumber.trim().toUpperCase().matches("[A-Z][0-9]{7}")) {
+            this.passportNumber = passportNumber.trim().toUpperCase();
         } else {
             System.out.println("Error: Invalid passport number.");
         }
+    }
+
+    public String getMaskedPassport() {
+        if (passportNumber == null) {
+            return "Not set";
+        }
+        return "XXXX" + passportNumber.substring(4);
     }
 }
